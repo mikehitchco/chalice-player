@@ -1,0 +1,25 @@
+{
+  "name": "The Chalice of My Blood",
+  "short_name": "Chalice",
+  "description": "Private offline audiobook and read-along player for The Chalice of My Blood.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100f0e",
+  "theme_color": "#100f0e",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

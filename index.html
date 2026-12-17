@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <meta name="theme-color" content="#100f0e" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chalice" />
+  <title>The Chalice of My Blood</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <!-- Hidden local file input for importing Part .zip packs on-device -->
+  <input id="zipFileInput" type="file" accept=".zip,application/zip,application/x-zip-compressed" style="display:none;" />
+
+  <!-- Library View -->
+  <section id="libraryView" class="view active">
+    <header class="hero">
+      <img src="cover.jpg" alt="The Chalice of My Blood" />
+      <div class="hero-veil">
+        <div class="hero-kicker">Book One of The Incorrupt</div>
+        <h1 class="hero-title">The Chalice of My Blood</h1>
+        <p class="hero-author">Michael Hitchcock</p>
+      </div>
+    </header>
+
+    <main class="lib-main">
+      <!-- iOS Home-Screen Install Tip (shown only in non-installed iOS Safari tabs) -->
+      <div id="iosInstallTip" class="install-tip" style="display:none;">
+        <div class="install-tip-head">
+          <strong>iPhone / iPad Setup: Add to Home Screen First</strong>
+          <button id="dismissTipBtn" class="btn-tip-close" type="button" aria-label="Dismiss tip">&times;</button>
+        </div>
+        <p>
+          Before importing Part files, tap Safari&rsquo;s <strong>Share</strong> button
+          (<span aria-hidden="true">&#xFE0E;&#8593;</span>) and choose <strong>Add to Home Screen</strong>,
+          then open <em>Chalice</em> from your Home Screen. That gives the app persistent offline storage on your iPhone.
+        </p>
+      </div>
+
+      <div id="importBanner" class="toast" style="display:none;">
+        <div id="importBannerText"></div>
+        <div id="importProgressWrap" class="import-progress-track" style="display:none;">
+          <div id="importProgressFill" class="import-progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="continueCard" class="continue-card" style="display:none;">
+        <div class="continue-meta">
+          <span class="continue-kicker">Continue Listening</span>
+          <strong id="continueTitle"></strong>
+          <span id="continueSub" class="muted-small"></span>
+        </div>
+        <button id="continueBtn" class="btn-primary" type="button">Resume</button>
+      </div>
+
+      <div class="lib-actions">
+        <button id="addPartBtn" class="btn-primary btn-wide" type="button">+ Add Part (.zip)</button>
+        <button id="manageBtn" class="btn-ghost" type="button">Manage</button>
+      </div>
+
+      <div id="partsContainer" class="parts-container"></div>
+
+      <p id="storageNote" class="storage-note"></p>
+    </main>
+  </section>
+
+  <!-- Reader & Player View -->
+  <section id="readerView" class="view">
+    <header class="reader-topbar">
+      <button id="backBtn" class="btn-ghost" type="button">&larr; Library</button>
+      <span id="readerHeaderLabel" class="reader-top-label"></span>
+      <div class="reader-tools">
+        <button id="fontDownBtn" class="btn-icon" type="button" aria-label="Smaller text">A-</button>
+        <button id="fontUpBtn" class="btn-icon" type="button" aria-label="Larger text">A+</button>
+        <button id="followBtn" class="btn-ghost active" type="button">Follow</button>
+        <button id="themeBtn" class="btn-ghost" type="button">Light</button>
+      </div>
+    </header>
+
+    <main class="reader-main">
+      <article id="readerArticle" class="reader-article"></article>
+    </main>
+  </section>
+
+  <!-- Persistent Mobile Player Dock -->
+  <footer id="playerDock" class="player-dock" style="display:none;">
+    <div class="dock-scrubber">
+      <span id="elapsedTime">0:00</span>
+      <input id="seekBar" type="range" min="0" max="1000" value="0" />
+      <span id="remainingTime">-0:00</span>
+    </div>
+    <div class="dock-primary">
+      <button id="prevChBtn" class="btn-dock" type="button" aria-label="Previous Chapter">&#9198;</button>
+      <button id="rew15Btn" class="btn-dock" type="button">-15s</button>
+      <button id="playPauseBtn" class="btn-play-circle" type="button" aria-label="Play or Pause">&#9654;</button>
+      <button id="fwd15Btn" class="btn-dock" type="button">+15s</button>
+      <button id="nextChBtn" class="btn-dock" type="button" aria-label="Next Chapter">&#9197;</button>
+    </div>
+    <div class="dock-secondary">
+      <span id="dockTitle" class="dock-title"></span>
+      <div class="dock-pills">
+        <button id="speedBtn" class="btn-pill" type="button">1.0x</button>
+        <button id="sleepBtn" class="btn-pill" type="button">Sleep: Off</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Single persistent audio element so iOS background & lock-screen playback stays unlocked across chapters -->
+  <audio id="audioPlayer" preload="auto" playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
